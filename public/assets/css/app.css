@@ -866,6 +866,24 @@ a:hover {
     margin-bottom: 1rem;
 }
 
+.nav-logout {
+    display: inline-flex;
+    margin: 0;
+}
+
+.nav-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: var(--brand);
+}
+
 @media (max-width: 640px) {
     .site-header__inner {
         min-height: 56px;

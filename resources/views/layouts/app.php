@@ -27,6 +27,10 @@ declare(strict_types=1);
             <?php if (\App\Core\Auth::check()): ?>
                 <a href="<?= e(url(\App\Core\Auth::home())) ?>">Dashboard</a>
                 <a href="<?= e(url('profile')) ?>">Profile</a>
+                <form class="nav-logout" method="post" action="<?= e(url('logout')) ?>">
+                    <?= csrf_field() ?>
+                    <button class="nav-link" type="submit">Sign out</button>
+                </form>
             <?php endif; ?>
             <a href="<?= e(url('health')) ?>">Health</a>
         </nav>
