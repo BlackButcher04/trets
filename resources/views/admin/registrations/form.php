@@ -14,8 +14,6 @@ $status = (string) old('register_status', $registration['register_status'] ?? 'A
     <a class="btn" href="<?= e(url('admin/registrations')) ?>">Cancel</a>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

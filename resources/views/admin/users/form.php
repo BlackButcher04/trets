@@ -19,8 +19,6 @@ $status = (string) old('account_status', $account['account_status'] ?? 'ACTIVE')
     <a class="btn" href="<?= e(url('admin/users')) ?>">Cancel</a>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

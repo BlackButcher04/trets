@@ -153,5 +153,6 @@ Applied changes are never edited; corrections are a new number.
 - Attachment rule follows Use Case Spec rev. 27 Nov 2026 and ERD notes v3:
   **10 MB per file, no count cap**.
 - `docs/routes.md` is the target route map; the implemented rows are marked there.
-- Design tokens in `public/assets/css/app.css` are placeholders until the Figma
-  variables are wired in.
+- Design tokens in `public/assets/css/app.css` follow the Figma design system
+  (`01 · Design System`): brand `#1D4ED8`, canvas `#F6F8FB`, Inter, 8px controls,
+  12px cards, 248px sidebar.

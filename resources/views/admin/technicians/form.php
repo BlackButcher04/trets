@@ -20,8 +20,6 @@ $allowedNotify = (bool) old('allowed_notify', $account['allowed_notify'] ?? fals
     <a class="btn" href="<?= e(url('admin/technicians')) ?>">Cancel</a>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

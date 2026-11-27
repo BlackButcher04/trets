@@ -4,14 +4,10 @@ declare(strict_types=1);
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">Administration</p>
-        <h1>Registrations</h1>
         <p class="muted"><?= e((string) count($registrations)) ?> registration<?= count($registrations) === 1 ? '' : 's' ?></p>
     </div>
     <a class="btn btn--primary" href="<?= e(url('admin/registrations/create')) ?>">Add registration</a>
 </div>
-
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
 
 <?php if ($registrations === []): ?>
     <div class="card empty-state">

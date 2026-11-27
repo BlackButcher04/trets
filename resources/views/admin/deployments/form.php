@@ -19,8 +19,6 @@ $serverId = (int) old('server_id', $deployment['server_id'] ?? 0);
     <a class="btn" href="<?= e(url('admin/deployments')) ?>">Cancel</a>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

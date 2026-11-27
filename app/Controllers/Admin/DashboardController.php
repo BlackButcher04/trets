@@ -13,7 +13,7 @@ final class DashboardController
     public function index(Request $request): void
     {
         echo View::render('admin/dashboard', [
-            'title' => 'Administration',
+            'title' => 'Dashboard',
             'counts' => AdminStats::counts(),
         ]);
     }

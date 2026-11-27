@@ -11,13 +11,9 @@ $pageUrl = static function (int $target) use ($filters): string {
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">Administration</p>
-        <h1>Action log</h1>
         <p class="muted"><?= e((string) $total) ?> record<?= $total === 1 ? '' : 's' ?></p>
     </div>
 </div>
-
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
 
 <form class="filters" method="get" action="<?= e(url('admin/action-log')) ?>">
     <label class="field field--inline">

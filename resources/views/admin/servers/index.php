@@ -4,14 +4,10 @@ declare(strict_types=1);
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">Administration</p>
-        <h1>Servers</h1>
         <p class="muted"><?= e((string) count($servers)) ?> server<?= count($servers) === 1 ? '' : 's' ?></p>
     </div>
     <a class="btn btn--primary" href="<?= e(url('admin/servers/create')) ?>">Add server</a>
 </div>
-
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
 
 <?php if ($servers === []): ?>
     <div class="card empty-state">

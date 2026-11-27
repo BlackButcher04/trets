@@ -4,14 +4,10 @@ declare(strict_types=1);
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">Administration</p>
-        <h1>Users</h1>
         <p class="muted"><?= e((string) count($users)) ?> account<?= count($users) === 1 ? '' : 's' ?></p>
     </div>
     <a class="btn btn--primary" href="<?= e(url('admin/users/create')) ?>">Add user</a>
 </div>
-
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
 
 <?php if ($users === []): ?>
     <div class="card empty-state">

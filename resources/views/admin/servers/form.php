@@ -19,8 +19,6 @@ $status = (string) old('server_status', $server['server_status'] ?? 'ACTIVE');
     <a class="btn" href="<?= e(url('admin/servers')) ?>">Cancel</a>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

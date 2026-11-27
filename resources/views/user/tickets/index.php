@@ -1,37 +1,25 @@
 <?php
 
 declare(strict_types=1);
-
-use App\Enums\TicketStatus;
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Ticket record</p>
-        <h1>My tickets</h1>
-        <p class="muted">
-            <?= e((string) $total) ?> ticket<?= $total === 1 ? '' : 's' ?>
-            <?php if ($statusFilter !== null): ?>
-                &middot; <?= e(TicketStatus::fromValue($statusFilter)->label()) ?>
-            <?php endif; ?>
-        </p>
-    </div>
+<div class="list-toolbar">
+    <nav class="tabs" aria-label="Ticket status">
+        <a class="tab<?= $statusFilter === null ? ' is-active' : '' ?>" href="<?= e(url('tickets')) ?>">
+            All <?= e((string) $counts['total']) ?>
+        </a>
+        <a class="tab<?= $statusFilter === 'OPEN' ? ' is-active' : '' ?>" href="<?= e(url('tickets?status=OPEN')) ?>">
+            Open <?= e((string) $counts['open']) ?>
+        </a>
+        <a class="tab<?= $statusFilter === 'IN_PROGRESS' ? ' is-active' : '' ?>" href="<?= e(url('tickets?status=IN_PROGRESS')) ?>">
+            In progress <?= e((string) $counts['in_progress']) ?>
+        </a>
+        <a class="tab<?= $statusFilter === 'RESOLVED' ? ' is-active' : '' ?>" href="<?= e(url('tickets?status=RESOLVED')) ?>">
+            Resolved <?= e((string) $counts['resolved']) ?>
+        </a>
+    </nav>
+
     <a class="btn btn--primary" href="<?= e(url('tickets/create')) ?>">Create ticket</a>
 </div>
-
-<form class="filters" method="get" action="<?= e(url('tickets')) ?>">
-    <label class="field field--inline">
-        <span>Status</span>
-        <select name="status" onchange="this.form.submit()">
-            <option value="">All statuses</option>
-            <?php foreach (TicketStatus::cases() as $case): ?>
-                <option value="<?= e($case->value) ?>"<?= $statusFilter === $case->value ? ' selected' : '' ?>>
-                    <?= e($case->label()) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-    </label>
-    <noscript><button class="btn" type="submit">Filter</button></noscript>
-</form>
 
 <?php if ($tickets === []): ?>
     <div class="card empty-state">

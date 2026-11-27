@@ -9,8 +9,6 @@ declare(strict_types=1);
     </div>
 </div>
 
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
-
 <section class="grid stats" aria-label="System counts">
     <article class="card stat">
         <p class="stat__label">Users</p>

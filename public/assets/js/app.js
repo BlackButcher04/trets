@@ -70,4 +70,24 @@
             show(active.dataset.tab);
         }
     }
+
+    // Sidebar drawer on small screens.
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('is-open');
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!sidebar.classList.contains('is-open')) {
+                return;
+            }
+
+            if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+                sidebar.classList.remove('is-open');
+            }
+        });
+    }
 })();

@@ -8,7 +8,6 @@ $user = Auth::user();
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">User dashboard</p>
         <h1>Welcome, <?= e($user['name'] ?? '') ?></h1>
     </div>
     <a class="btn btn--primary" href="<?= e(url('tickets/create')) ?>">Create ticket</a>
@@ -73,8 +72,3 @@ $user = Auth::user();
         </div>
     <?php endif; ?>
 </section>
-
-<form class="signout" method="post" action="<?= e(url('logout')) ?>">
-    <?= csrf_field() ?>
-    <button class="btn" type="submit">Sign out</button>
-</form>

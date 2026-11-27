@@ -47,6 +47,7 @@ final class TicketController
             'page' => $page,
             'pages' => $pages,
             'total' => $total,
+            'counts' => Ticket::countsForUser($userId),
         ]);
     }
 

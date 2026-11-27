@@ -67,6 +67,12 @@ set_exception_handler(static function (Throwable $e): void {
 
     try {
         echo View::render($view, [
+            'title' => match ($status) {
+                403 => 'Access denied',
+                404 => 'Page not found',
+                419 => 'Page expired',
+                default => 'Something went wrong',
+            },
             'status' => $status,
             'message' => $e->getMessage(),
             'exception' => $e,

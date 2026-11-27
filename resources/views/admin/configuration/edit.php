@@ -13,13 +13,9 @@ $mailEnabled = ($config['notification.mail.enabled'] ?? '0') === '1';
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">Administration</p>
-        <h1>Configuration</h1>
         <p class="muted">SLA, ticket limits and notification channels (TRETS_10).</p>
     </div>
 </div>
-
-<?php require BASE_PATH . '/resources/views/admin/partials/nav.php'; ?>
 
 <form class="form" method="post" action="<?= e(url('admin/configuration')) ?>" novalidate>
     <?= csrf_field() ?>
