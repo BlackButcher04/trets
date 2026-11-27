@@ -67,5 +67,6 @@ declare(strict_types=1);
         <p class="auth-panel__foot">TRETS &middot; Ticket Reporting Tracking System</p>
     </main>
 </div>
+<script src="<?= e(asset('js/app.js')) ?>" defer></script>
 </body>
 </html>

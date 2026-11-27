@@ -71,6 +71,119 @@
         }
     }
 
+    // Client-side form validation: required fields, email format, max length.
+    const fieldLabel = (field) => {
+        const label = field.closest('.field')?.querySelector(':scope > span');
+
+        if (label && label.textContent.trim() !== '') {
+            const text = label.textContent.trim();
+
+            return text.charAt(0) + text.slice(1).toLowerCase();
+        }
+
+        return field.name || 'This field';
+    };
+
+    const clearFieldError = (field) => {
+        const wrapper = field.closest('.field');
+
+        if (!wrapper) {
+            return;
+        }
+
+        wrapper.classList.remove('field--error');
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        wrapper.querySelector('.field__error')?.remove();
+    };
+
+    const showFieldError = (field, message) => {
+        const wrapper = field.closest('.field');
+
+        if (!wrapper) {
+            return;
+        }
+
+        wrapper.classList.add('field--error');
+        field.setAttribute('aria-invalid', 'true');
+
+        let error = wrapper.querySelector('.field__error');
+
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'field__error';
+            error.id = 'error-' + (field.name || 'field');
+            wrapper.appendChild(error);
+        }
+
+        error.textContent = message;
+        field.setAttribute('aria-describedby', error.id);
+    };
+
+    const validateField = (field) => {
+        const value = (field.value ?? '').trim();
+
+        if (field.required && value === '') {
+            return fieldLabel(field) + ' is required.';
+        }
+
+        if (field.type === 'email' && value !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            return 'Enter a valid email address.';
+        }
+
+        if (field.maxLength > 0 && value.length > field.maxLength) {
+            return 'Use at most ' + field.maxLength + ' characters.';
+        }
+
+        return null;
+    };
+
+    document.querySelectorAll('form').forEach((form) => {
+        if (form.hasAttribute('data-skip-validation')) {
+            return;
+        }
+
+        const fields = () => Array.from(
+            form.querySelectorAll('input, select, textarea')
+        ).filter((field) => !field.disabled && field.type !== 'hidden' && field.type !== 'submit');
+
+        form.addEventListener('submit', (event) => {
+            let firstInvalid = null;
+
+            fields().forEach((field) => {
+                clearFieldError(field);
+
+                const message = validateField(field);
+
+                if (message) {
+                    showFieldError(field, message);
+
+                    if (firstInvalid === null) {
+                        firstInvalid = field;
+                    }
+                }
+            });
+
+            if (firstInvalid !== null) {
+                event.preventDefault();
+                firstInvalid.focus({ preventScroll: true });
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        form.addEventListener('input', (event) => {
+            if (event.target.matches('input, select, textarea')) {
+                clearFieldError(event.target);
+            }
+        });
+
+        form.addEventListener('change', (event) => {
+            if (event.target.matches('select')) {
+                clearFieldError(event.target);
+            }
+        });
+    });
+
     // Sidebar drawer on small screens.
     const menuToggle = document.querySelector('[data-menu-toggle]');
     const sidebar = document.getElementById('sidebar');

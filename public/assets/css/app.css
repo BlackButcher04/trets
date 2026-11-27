@@ -749,6 +749,35 @@ a:hover {
     line-height: 16px;
 }
 
+.field:has([required]) > span::after {
+    content: " *";
+    color: var(--danger);
+}
+
+.field--error input,
+.field--error select,
+.field--error textarea {
+    border-color: var(--danger);
+}
+
+.field--error input:focus,
+.field--error select:focus,
+.field--error textarea:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
+}
+
+.field__error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.field--error > span {
+    color: var(--danger);
+}
+
 .field--inline {
     display: flex;
     flex-direction: row;
