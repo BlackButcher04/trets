@@ -1,0 +1,24 @@
+# Environment
+/.env
+/.env.*
+!/.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+composer.phar
+
+# Logs
+*.log
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Runtime storage (nested .gitignore files keep the folders)
+/storage/logs/*
+/storage/cache/*
+/storage/uploads/*

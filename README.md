@@ -1,0 +1,148 @@
+# TRETS - Ticket Reporting Tracking System
+
+Helpdesk ticketing for the systems an organisation has purchased: customers raise
+tickets against a system they are registered for, technicians resolve them, and
+admins manage systems, servers, accounts, SLA and notifications.
+
+Built in plain PHP 8.2+ (no framework) against MariaDB 11.4.
+
+> **Status: feature complete.** Sign-in, ticket intake, technician flow, the
+> admin catalogue, action log with Excel/PDF export, ticket-record export,
+> profile management and notifications are all working. The remaining work is
+> deployment configuration (real SMTP/Telegram credentials) and review.
+
+## Requirements
+
+- PHP **8.2+** with `pdo_mysql` and `mbstring` (this machine: 8.4.27)
+- MariaDB **11.4**
+- Composer (optional - only for PSR-4 autoloading; a fallback autoloader is built in)
+- Apache with `mod_rewrite`, or the PHP built-in server
+
+## Quick start
+
+```bash
+# 1a. Fresh database (creates the schema, 15 tables, 2 views and demo data)
+mariadb -u root -p < database/sql/trets.sql
+
+# 1b. Existing database: apply pending changes instead (see database/sql/changes/)
+mariadb -u root -p trets < database/sql/changes/001_2026-11-27_add_must_change_password/001_2026-11-27_add_must_change_password.sql
+
+# 2. Configuration
+cp .env.example .env        # then set DB_USERNAME / DB_PASSWORD
+
+# 3. Optional: generate the Composer autoloader
+composer dump-autoload
+
+# 4. Run
+php -S 127.0.0.1:8000 -t public
+```
+
+On Windows/PowerShell, import SQL through HeidiSQL, or:
+
+```powershell
+Get-Content .\database\sql\trets.sql -Raw | & "C:\Program Files\MariaDB 11.4\bin\mariadb.exe" -u root -p
+```
+
+Open <http://127.0.0.1:8000>; the health endpoint is `/health` and returns `503`
+until the database is reachable.
+
+### Laragon
+
+Laragon serves the project root by default, but this project must serve
+`public/` only. Add a virtual host (Laragon menu: **Apache -> sites-enabled**)
+and restart Apache:
+
+```apache
+<VirtualHost *:80>
+    DocumentRoot "C:/laragon/www/trets/public"
+    ServerName trets.test
+    <Directory "C:/laragon/www/trets/public">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+
+Add `127.0.0.1 trets.test` to `C:\Windows\System32\drivers\etc\hosts` if Laragon
+has not done it, then browse to <http://trets.test>.
+
+## Signing in
+
+Demo accounts (password for all: `Password123!`):
+
+| Role | Username | Lands on |
+|---|---|---|
+| Admin | `admin` | `/admin` |
+| Technician | `tech.haziq`, `tech.siti` | `/technician/queue` |
+| User | `user.ahmad`, `user.weiling` | `/dashboard` |
+
+- Five consecutive failures lock the account for one hour (`lockout_until`);
+  a successful sign-in clears the counter.
+- **Forgot password** emails a 12-character temporary password. With
+  `MAIL_DRIVER=log` (the default) it is written to `storage/logs/mail.log`
+  instead of being sent.
+- The next sign-in with that temporary password is forced to `/password/set`
+  before any other screen opens.
+- Password policy: at least 8 characters, one uppercase, one lowercase, one digit.
+
+## Technician flow
+
+- **Queue** (`/technician/queue`): *Available* lists open unassigned tickets;
+  *Mine* lists tickets assigned to you (open, in progress, resolved).
+- **Accept** claims the ticket atomically and moves it to *In Progress*.
+- **Resolve** requires a solution (up to 2,000 characters) and accepts the same
+  attachment types as creation.
+- **Auto-close**: resolved tickets become *Closed* after
+  `ticket.auto_close_days` (7 in the seed). Schedule it hourly:
+
+```powershell
+schtasks /Create /SC HOURLY /TN "TRETS auto-close" /TR "\"C:\laragon\bin\php\php-8.4.27-Win32-vs17-x64\php.exe\" \"C:\laragon\www\trets\bin\auto-close-tickets.php\""
+```
+
+## Structure
+
+```
+public/            web root: front controller, .htaccess, assets
+bin/               CLI jobs (auto-close-tickets.php)
+app/Core/          Router, Request, Response, View, Session, Csrf, Database, Env, Auth
+app/Controllers/   Auth / User / Technician / Admin screens
+app/Models/        table gateways (User, Ticket, System, IssueType, …)
+app/Services/      AuthService, PasswordResetService, TicketService, ResolutionService,
+                   TicketExportService, NotificationService, TicketCloser, ActionLogger
+app/Enums/         TicketStatus
+app/Middleware/    Auth, Guest, PasswordChange, Role guards
+app/Support/       helpers, Validator, PasswordPolicy, Mailer
+config/            app.php, database.php, mail.php
+routes/web.php     route table (12 routes)
+resources/views/   layouts, partials and role screens
+database/sql/      trets.sql + changes/ (versioned schema changes)
+storage/           logs, cache, uploaded attachments (never web-accessible)
+docs/              architecture, route map
+tests/             CLI smoke test
+```
+
+## Schema changes
+
+`database/sql/trets.sql` is the canonical **current** schema (fresh installs).
+Every change after the baseline is a numbered folder under
+`database/sql/changes/` containing the forward script and `schema_after.sql`
+(the full schema after the change). The ledger is `database/sql/changes/README.md`.
+
+Applied changes are never edited; corrections are a new number.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `php -S 127.0.0.1:8000 -t public` | Development server |
+| `php tests/smoke.php` | Boot + config + database check |
+| `php bin/auto-close-tickets.php` | Close resolved tickets past the configured period |
+| `composer dump-autoload` | Regenerate the autoloader (optional) |
+
+## Notes
+
+- Attachment rule follows Use Case Spec rev. 27 Nov 2026 and ERD notes v3:
+  **10 MB per file, no count cap**.
+- `docs/routes.md` is the target route map; the implemented rows are marked there.
+- Design tokens in `public/assets/css/app.css` are placeholders until the Figma
+  variables are wired in.

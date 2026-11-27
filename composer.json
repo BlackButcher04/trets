@@ -1,0 +1,27 @@
+{
+    "name": "trets/ticket-reporting-tracking-system",
+    "description": "TRETS - Ticket Reporting Tracking System",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Support/helpers.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "serve": "php -S 127.0.0.1:8000 -t public",
+        "test": "php tests/smoke.php",
+        "close-tickets": "php bin/auto-close-tickets.php"
+    }
+}
