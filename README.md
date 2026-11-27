@@ -139,6 +139,25 @@ Every change after the baseline is a numbered folder under
 
 Applied changes are never edited; corrections are a new number.
 
+## Versioning
+
+Every commit carries an annotated Git tag, and **that tag is the version number**
+of the commit. The current version is also written to [`VERSION`](VERSION).
+
+- Format: `vMAJOR.MINOR.PATCH`, one patch bump per commit; `v1.0.0` is the
+  baseline (the first complete system).
+- Tag a new commit before pushing it:
+
+  ```bash
+  git tag -a v1.0.6 -m "v1.0.6"
+  git push origin main --follow-tags
+  ```
+
+- The repo hook `.githooks/pre-push` (activated by `core.hooksPath`) **refuses to
+  push an untagged commit**, so the rule cannot be skipped by accident.
+- Versions are additive: tags are never moved or deleted, and history is never
+  rewritten to renumber an existing commit.
+
 ## Commands
 
 | Command | Purpose |

@@ -1,0 +1,29 @@
+#!/bin/sh
+# TRETS versioning gate.
+#
+# Rule: every commit carries a version tag, and that tag is the version number.
+# This hook refuses to push when the commit being pushed has no tag, so the
+# rule cannot be skipped by accident.
+#
+# Activate with:  git config core.hooksPath .githooks
+
+head_commit=$(git rev-parse HEAD)
+head_short=$(git rev-parse --short HEAD)
+
+if git describe --exact-match --tags "$head_commit" >/dev/null 2>&1; then
+    tag=$(git describe --exact-match --tags "$head_commit")
+    echo "pre-push: HEAD $head_short is tagged $tag"
+    exit 0
+fi
+
+cat >&2 <<EOF
+pre-push: refused - HEAD ($head_short) has no version tag.
+
+Every commit needs a version tag; the tag is the version number.
+Tag this commit first, then push:
+
+    git tag -a v1.0.6 -m "v1.0.6"
+    git push origin main --follow-tags
+EOF
+
+exit 1
