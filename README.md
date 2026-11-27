@@ -33,7 +33,9 @@ cp .env.example .env        # then set DB_USERNAME / DB_PASSWORD
 # 3. Optional: generate the Composer autoloader
 composer dump-autoload
 
-# 4. Run
+# 4. Run - Apache (recommended, see "Hosting with Laragon Apache")
+#    http://localhost:8080
+#    ...or the built-in server, with APP_URL matching:
 php -S 127.0.0.1:8000 -t public
 ```
 
@@ -43,28 +45,35 @@ On Windows/PowerShell, import SQL through HeidiSQL, or:
 Get-Content .\database\sql\trets.sql -Raw | & "C:\Program Files\MariaDB 11.4\bin\mariadb.exe" -u root -p
 ```
 
-Open <http://127.0.0.1:8000>; the health endpoint is `/health` and returns `503`
-until the database is reachable.
+Open <http://localhost:8080> (Apache) or <http://127.0.0.1:8000> (built-in
+server); the health endpoint is `/health` and returns `503` until the database is
+reachable. `APP_URL` in `.env` must match whichever URL you browse.
 
-### Laragon
+### Hosting with Laragon Apache
 
-Laragon serves the project root by default, but this project must serve
-`public/` only. Add a virtual host (Laragon menu: **Apache -> sites-enabled**)
-and restart Apache:
+Apache serves `public/` through
+`C:\laragon\etc\apache2\sites-enabled\trets.conf` (a copy is kept in
+[`docs/laragon-vhost.conf`](docs/laragon-vhost.conf)). It listens on **port 8080**
+so no Windows hosts-file edit is needed:
 
-```apache
-<VirtualHost *:80>
-    DocumentRoot "C:/laragon/www/trets/public"
-    ServerName trets.test
-    <Directory "C:/laragon/www/trets/public">
-        AllowOverride All
-        Require all granted
-    </Directory>
-</VirtualHost>
+```
+http://localhost:8080
 ```
 
-Add `127.0.0.1 trets.test` to `C:\Windows\System32\drivers\etc\hosts` if Laragon
-has not done it, then browse to <http://trets.test>.
+with `.env`:
+
+```ini
+APP_URL=http://localhost:8080
+```
+
+Restart Apache after editing the vhost (Laragon tray: Stop, then Start). Note
+that `httpd -k restart` only works for a Windows service, and Laragon runs Apache
+as a console process.
+
+If you prefer `http://trets.test`, add `127.0.0.1 trets.test` to
+`C:\Windows\System32\drivers\etc\hosts` (needs administrator), change `Listen 8080`
+to `Listen 80` and the vhost port to 80, set `APP_URL=http://trets.test`, then
+restart Apache.
 
 ## Signing in
 
