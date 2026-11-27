@@ -50,6 +50,11 @@ the classes in `app/Middleware`.
 | POST | `/admin/technicians` | `Admin\TechnicianController@store` | auth, password.change, role:ADMIN | F-05 | TRETS_07 |
 | GET | `/admin/technicians/{id}/edit` | `Admin\TechnicianController@edit` | auth, password.change, role:ADMIN | F-05 | TRETS_07 |
 | POST | `/admin/technicians/{id}` | `Admin\TechnicianController@update` | auth, password.change, role:ADMIN | F-05 | TRETS_07 |
+| GET | `/admin/admins` | `Admin\AdministratorController@index` | auth, password.change, role:ADMIN | A-08 | TRETS_06 |
+| GET | `/admin/admins/create` | `Admin\AdministratorController@create` | auth, password.change, role:ADMIN | F-07 | TRETS_06 |
+| POST | `/admin/admins` | `Admin\AdministratorController@store` | auth, password.change, role:ADMIN | F-07 | TRETS_06 |
+| GET | `/admin/admins/{id}/edit` | `Admin\AdministratorController@edit` | auth, password.change, role:ADMIN | F-07 | TRETS_06 |
+| POST | `/admin/admins/{id}` | `Admin\AdministratorController@update` | auth, password.change, role:ADMIN | F-07 | TRETS_06 |
 | GET | `/admin/systems` | `Admin\SystemController@index` | auth, password.change, role:ADMIN | A-04 | TRETS_08 |
 | GET | `/admin/systems/create` | `Admin\SystemController@create` | auth, password.change, role:ADMIN | F-01 | TRETS_08 |
 | POST | `/admin/systems` | `Admin\SystemController@store` | auth, password.change, role:ADMIN | F-01 | TRETS_08 |
@@ -77,3 +82,9 @@ the classes in `app/Middleware`.
 | POST | `/admin/registrations/{id}` | `Admin\RegistrationController@update` | auth, password.change, role:ADMIN | F-08 | TRETS_02 |
 | GET | `/admin/configuration` | `Admin\ConfigurationController@edit` | auth, password.change, role:ADMIN | A-02 | TRETS_10 |
 | POST | `/admin/configuration` | `Admin\ConfigurationController@update` | auth, password.change, role:ADMIN | A-02 | TRETS_10 |
+
+Account screens are split by role, one page each: **A-06 `/admin/users`** lists
+customer (`USER`) accounts only, **A-05 `/admin/technicians`** lists technicians, and
+**A-08 `/admin/admins`** lists administrators. Each page creates and edits its own
+role; none of them can create another role.
+

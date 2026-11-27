@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\Admin\ActionLogController as AdminActionLogController;
+use App\Controllers\Admin\AdministratorController as AdminAdministratorController;
 use App\Controllers\Admin\ConfigurationController as AdminConfigurationController;
 use App\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Controllers\Admin\DeploymentController as AdminDeploymentController;
@@ -206,6 +207,32 @@ return [
         [RoleMiddleware::class, 'ADMIN'],
     ]],
     ['POST', '/admin/technicians/{id}', [AdminTechnicianController::class, 'update'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'ADMIN'],
+    ]],
+
+    ['GET', '/admin/admins', [AdminAdministratorController::class, 'index'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'ADMIN'],
+    ]],
+    ['GET', '/admin/admins/create', [AdminAdministratorController::class, 'create'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'ADMIN'],
+    ]],
+    ['POST', '/admin/admins', [AdminAdministratorController::class, 'store'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'ADMIN'],
+    ]],
+    ['GET', '/admin/admins/{id}/edit', [AdminAdministratorController::class, 'edit'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'ADMIN'],
+    ]],
+    ['POST', '/admin/admins/{id}', [AdminAdministratorController::class, 'update'], [
         AuthMiddleware::class,
         PasswordChangeMiddleware::class,
         [RoleMiddleware::class, 'ADMIN'],

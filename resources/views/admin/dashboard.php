@@ -41,6 +41,7 @@ declare(strict_types=1);
     <div class="actions">
         <a class="btn" href="<?= e(url('admin/users/create')) ?>">Add user</a>
         <a class="btn" href="<?= e(url('admin/technicians/create')) ?>">Add technician</a>
+        <a class="btn" href="<?= e(url('admin/admins/create')) ?>">Add admin</a>
         <a class="btn" href="<?= e(url('admin/systems/create')) ?>">Add system</a>
         <a class="btn" href="<?= e(url('admin/servers/create')) ?>">Add server</a>
     </div>

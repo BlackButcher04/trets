@@ -17,14 +17,14 @@ use App\Support\Validator;
 
 final class UserController
 {
-    private const ROLES = ['USER', 'ADMIN'];
+    private const ROLE = 'USER';
     private const STATUSES = ['ACTIVE', 'INACTIVE', 'LOCKED'];
 
     public function index(Request $request): void
     {
         echo View::render('admin/users/index', [
             'title' => 'Users',
-            'users' => User::accountsForAdmin(),
+            'users' => User::usersForAdmin(),
         ]);
     }
 
@@ -32,7 +32,7 @@ final class UserController
     {
         echo View::render('admin/users/form', [
             'title' => 'Add user',
-            'account' => ['role' => 'USER', 'account_status' => 'ACTIVE', 'admin_level' => 'ADMIN'],
+            'account' => ['role' => self::ROLE, 'account_status' => 'ACTIVE'],
             'action' => url('admin/users'),
             'isEdit' => false,
         ]);
@@ -62,7 +62,7 @@ final class UserController
             'ADMIN',
             'USER_CREATE',
             'USER',
-            'Created account ' . $data['username'] . ' (' . $data['role'] . ').'
+            'Created account ' . $data['username'] . ' (' . self::ROLE . ').'
         );
 
         Mailer::send(
@@ -79,7 +79,7 @@ final class UserController
     {
         $account = User::findAccount((int) $id);
 
-        if ($account === null || ! in_array($account['role'], self::ROLES, true)) {
+        if ($account === null || $account['role'] !== self::ROLE) {
             abort(404);
         }
 
@@ -97,12 +97,11 @@ final class UserController
 
         $account = User::findAccount((int) $id);
 
-        if ($account === null || ! in_array($account['role'], self::ROLES, true)) {
+        if ($account === null || $account['role'] !== self::ROLE) {
             abort(404);
         }
 
         $data = $this->payload($request);
-        $data['role'] = $account['role'];
 
         $errors = $this->validate($data, (int) $id);
 
@@ -134,10 +133,9 @@ final class UserController
             'username' => $request->string('username'),
             'email' => $request->string('email'),
             'phone' => $request->string('phone'),
-            'role' => $request->string('role', 'USER'),
+            'role' => self::ROLE,
             'account_status' => $request->string('account_status', 'ACTIVE'),
             'company_or_dept' => $request->string('company_or_dept'),
-            'admin_level' => $request->string('admin_level', 'ADMIN'),
         ];
     }
 
@@ -158,10 +156,6 @@ final class UserController
 
         $errors = $validator->all();
 
-        if (! in_array($data['role'], self::ROLES, true)) {
-            $errors[] = 'Choose a valid role.';
-        }
-
         if (! in_array($data['account_status'], self::STATUSES, true)) {
             $errors[] = 'Choose a valid account status.';
         }
@@ -178,7 +172,7 @@ final class UserController
             $errors[] = 'The contact number must contain 9 to 12 digits.';
         }
 
-        if ($data['role'] === 'USER' && mb_strlen($data['company_or_dept']) > 100) {
+        if (mb_strlen($data['company_or_dept']) > 100) {
             $errors[] = 'The company or department must not exceed 100 characters.';
         }
 

@@ -118,18 +118,35 @@ final class User
     }
 
     /**
-     * USER and ADMIN accounts (technicians have their own screen).
+     * Customer accounts only - technicians and administrators have their own screens.
      *
      * @return list<array<string, mixed>>
      */
-    public static function accountsForAdmin(): array
+    public static function usersForAdmin(): array
     {
         $statement = Database::connection()->query(
-            "SELECT u.*, nu.`company_or_dept`, a.`admin_level`
+            "SELECT u.*, nu.`company_or_dept`
                FROM `user` u
                LEFT JOIN `normal_user` nu ON nu.`user_id` = u.`user_id`
-               LEFT JOIN `admin` a       ON a.`user_id`  = u.`user_id`
-              WHERE u.`role` IN ('USER', 'ADMIN')
+              WHERE u.`role` = 'USER'
+              ORDER BY u.`name`"
+        );
+
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Administrator accounts with their admin profile.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function adminsForAdmin(): array
+    {
+        $statement = Database::connection()->query(
+            "SELECT u.*, a.`admin_level`
+               FROM `user` u
+               JOIN `admin` a ON a.`user_id` = u.`user_id`
+              WHERE u.`role` = 'ADMIN'
               ORDER BY u.`name`"
         );
 

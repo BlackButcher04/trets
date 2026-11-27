@@ -6,6 +6,7 @@ declare(strict_types=1);
     <a href="<?= e(url('admin')) ?>">Overview</a>
     <a href="<?= e(url('admin/users')) ?>">Users</a>
     <a href="<?= e(url('admin/technicians')) ?>">Technicians</a>
+    <a href="<?= e(url('admin/admins')) ?>">Admins</a>
     <a href="<?= e(url('admin/systems')) ?>">Systems</a>
     <a href="<?= e(url('admin/servers')) ?>">Servers</a>
     <a href="<?= e(url('admin/deployments')) ?>">Deployments</a>

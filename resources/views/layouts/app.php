@@ -39,6 +39,7 @@ $icons = [
     'settings' => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     'list' => '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
     'tool' => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/>',
+    'shield' => '<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3z"/><path d="m9.5 12 2 2 3.5-4"/>',
 ];
 
 $icon = static function (string $key) use ($icons): string {
@@ -69,6 +70,7 @@ if ($role === 'USER') {
         ['label' => 'Overview', 'href' => url('admin'), 'icon' => 'grid', 'active' => $current === '/admin'],
         ['label' => 'Users', 'href' => url('admin/users'), 'icon' => 'users', 'active' => str_starts_with($current, '/admin/users')],
         ['label' => 'Technicians', 'href' => url('admin/technicians'), 'icon' => 'tool', 'active' => str_starts_with($current, '/admin/technicians')],
+        ['label' => 'Admins', 'href' => url('admin/admins'), 'icon' => 'shield', 'active' => str_starts_with($current, '/admin/admins')],
         ['label' => 'Systems', 'href' => url('admin/systems'), 'icon' => 'layers', 'active' => str_starts_with($current, '/admin/systems')],
         ['label' => 'Servers', 'href' => url('admin/servers'), 'icon' => 'server', 'active' => str_starts_with($current, '/admin/servers')],
         ['label' => 'Deployments', 'href' => url('admin/deployments'), 'icon' => 'link', 'active' => str_starts_with($current, '/admin/deployments')],

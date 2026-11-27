@@ -4,7 +4,7 @@ declare(strict_types=1);
 ?>
 <div class="page-head">
     <div>
-        <p class="muted"><?= e((string) count($users)) ?> account<?= count($users) === 1 ? '' : 's' ?></p>
+        <p class="muted"><?= e((string) count($users)) ?> user<?= count($users) === 1 ? '' : 's' ?></p>
     </div>
     <a class="btn btn--primary" href="<?= e(url('admin/users/create')) ?>">Add user</a>
 </div>
@@ -12,7 +12,7 @@ declare(strict_types=1);
 <?php if ($users === []): ?>
     <div class="card empty-state">
         <h2>No users yet</h2>
-        <p class="muted">Create the first account to get started.</p>
+        <p class="muted">Create the first customer account to get started.</p>
     </div>
 <?php else: ?>
     <div class="table-wrap">
@@ -22,9 +22,8 @@ declare(strict_types=1);
                     <th>Name</th>
                     <th>Username</th>
                     <th>Email</th>
-                    <th>Role</th>
+                    <th>Company or dept</th>
                     <th>Status</th>
-                    <th>Profile</th>
                     <th></th>
                 </tr>
             </thead>
@@ -34,13 +33,8 @@ declare(strict_types=1);
                         <td><?= e($user['name']) ?></td>
                         <td class="ticket-id"><?= e($user['username']) ?></td>
                         <td><?= e($user['email']) ?></td>
-                        <td><span class="badge"><?= e($user['role']) ?></span></td>
+                        <td class="muted"><?= e($user['company_or_dept'] ?? '-') ?></td>
                         <td><?= e($user['account_status']) ?></td>
-                        <td class="muted">
-                            <?= e($user['role'] === 'ADMIN'
-                                ? ($user['admin_level'] ?? '-')
-                                : ($user['company_or_dept'] ?? '-')) ?>
-                        </td>
                         <td class="row-actions">
                             <a href="<?= e(url('admin/users/' . $user['user_id'] . '/edit')) ?>">Edit</a>
                         </td>
