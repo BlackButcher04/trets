@@ -101,6 +101,10 @@ Demo accounts (password for all: `Password123!`):
 - **Accept** claims the ticket atomically and moves it to *In Progress*.
 - **Resolve** requires a solution (up to 2,000 characters) and accepts the same
   attachment types as creation.
+- **System info** (`/technician/systems`): read-only view of the system catalogue;
+  creating and editing stay admin-only.
+- **Server info** (`/technician/servers`): read-only view of the server inventory;
+  creating and editing stay admin-only.
 - **Auto-close**: resolved tickets become *Closed* after
   `ticket.auto_close_days` (7 in the seed). Schedule it hourly:
 

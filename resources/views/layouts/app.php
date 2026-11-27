@@ -59,7 +59,9 @@ if ($role === 'USER') {
     ];
 } elseif ($role === 'TECHNICIAN') {
     $nav = [
-        ['label' => 'Ticket queue', 'href' => url('technician/queue'), 'icon' => 'ticket', 'active' => str_starts_with($current, '/technician')],
+        ['label' => 'Ticket queue', 'href' => url('technician/queue'), 'icon' => 'ticket', 'active' => $current === '/technician/queue' || str_starts_with($current, '/technician/tickets')],
+        ['label' => 'System info', 'href' => url('technician/systems'), 'icon' => 'layers', 'active' => str_starts_with($current, '/technician/systems')],
+        ['label' => 'Server info', 'href' => url('technician/servers'), 'icon' => 'server', 'active' => str_starts_with($current, '/technician/servers')],
         ['label' => 'Profile', 'href' => url('profile'), 'icon' => 'user', 'active' => $current === '/profile'],
     ];
 } elseif ($role === 'ADMIN') {

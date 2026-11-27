@@ -35,6 +35,8 @@ the classes in `app/Middleware`.
 | POST | `/technician/tickets/{ticket}/accept` | `Technician\TicketController@accept` | auth, password.change, role:TECHNICIAN | T-02 | TRETS_04 |
 | POST | `/technician/tickets/{ticket}/resolve` | `Technician\TicketController@resolve` | auth, password.change, role:TECHNICIAN | T-03 | TRETS_04 |
 | GET | `/technician/tickets/{ticket}/attachments/{attachment}` | `Technician\TicketController@downloadAttachment` | auth, password.change, role:TECHNICIAN | T-02/T-03 | TRETS_04 |
+| GET | `/technician/systems` | `Technician\SystemController@index` | auth, password.change, role:TECHNICIAN | A-04 (read-only) | TRETS_08 |
+| GET | `/technician/servers` | `Technician\ServerController@index` | auth, password.change, role:TECHNICIAN | A-03 (read-only) | TRETS_09 |
 | GET | `/admin` | `Admin\DashboardController@index` | auth, password.change, role:ADMIN | A-01 | TRETS_11 |
 | GET | `/admin/action-log` | `Admin\ActionLogController@index` | auth, password.change, role:ADMIN | A-07 | TRETS_11 |
 | GET | `/admin/action-log/download` | `Admin\ActionLogController@download` | auth, password.change, role:ADMIN | A-07 | TRETS_11 A-1 |

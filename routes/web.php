@@ -19,6 +19,8 @@ use App\Controllers\HealthController;
 use App\Controllers\HomeController;
 use App\Controllers\ProfileController;
 use App\Controllers\Technician\QueueController;
+use App\Controllers\Technician\ServerController as TechnicianServerController;
+use App\Controllers\Technician\SystemController as TechnicianSystemController;
 use App\Controllers\Technician\TicketController as TechnicianTicketController;
 use App\Controllers\Technician\TicketExportController as TechnicianTicketExportController;
 use App\Controllers\User\DashboardController as UserDashboard;
@@ -128,6 +130,16 @@ return [
         [RoleMiddleware::class, 'TECHNICIAN'],
     ]],
     ['GET', '/technician/tickets/{ticket}/attachments/{attachment}', [TechnicianTicketController::class, 'downloadAttachment'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'TECHNICIAN'],
+    ]],
+    ['GET', '/technician/systems', [TechnicianSystemController::class, 'index'], [
+        AuthMiddleware::class,
+        PasswordChangeMiddleware::class,
+        [RoleMiddleware::class, 'TECHNICIAN'],
+    ]],
+    ['GET', '/technician/servers', [TechnicianServerController::class, 'index'], [
         AuthMiddleware::class,
         PasswordChangeMiddleware::class,
         [RoleMiddleware::class, 'TECHNICIAN'],
