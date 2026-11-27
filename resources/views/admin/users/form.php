@@ -11,18 +11,15 @@ $val = static function (string $key, string $default = '') use ($account): strin
 $role = (string) old('role', $account['role'] ?? 'USER');
 $status = (string) old('account_status', $account['account_status'] ?? 'ACTIVE');
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/users')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 
-    <div class="form-grid">
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Account details</h2>
+            <p>Who the account belongs to and how they sign in.</p>
+        </div>
+
         <label class="field">
             <span>Name</span>
             <input type="text" name="name" maxlength="100" required value="<?= $val('name') ?>">
@@ -43,12 +40,21 @@ $status = (string) old('account_status', $account['account_status'] ?? 'ACTIVE')
             <input type="text" name="phone" maxlength="12" value="<?= $val('phone') ?>">
             <span class="field__hint">9 to 12 digits, optional.</span>
         </label>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Role and access</h2>
+            <p>What this account is allowed to see and do.</p>
+        </div>
 
         <?php if ($isEdit): ?>
             <input type="hidden" name="role" value="<?= e($role) ?>">
+
             <label class="field">
                 <span>Role</span>
                 <input type="text" value="<?= e($role) ?>" disabled>
+                <span class="field__hint">The role cannot be changed after the account is created.</span>
             </label>
 
             <label class="field">
@@ -69,17 +75,20 @@ $status = (string) old('account_status', $account['account_status'] ?? 'ACTIVE')
                     <option value="ADMIN"<?= $role === 'ADMIN' ? ' selected' : '' ?>>Administrator</option>
                 </select>
             </label>
+
             <input type="hidden" name="account_status" value="ACTIVE">
         <?php endif; ?>
 
         <label class="field">
-            <span>Company / department (users)</span>
+            <span>Company or department</span>
             <input type="text" name="company_or_dept" maxlength="100" value="<?= $val('company_or_dept') ?>">
+            <span class="field__hint">Used for user accounts.</span>
         </label>
 
         <label class="field">
-            <span>Admin level (administrators)</span>
+            <span>Admin level</span>
             <input type="text" name="admin_level" maxlength="50" value="<?= $val('admin_level', 'ADMIN') ?>">
+            <span class="field__hint">Used for administrator accounts.</span>
         </label>
     </div>
 

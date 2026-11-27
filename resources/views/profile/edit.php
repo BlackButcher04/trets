@@ -9,10 +9,7 @@ $val = static function (string $key, string $default = '') use ($account): strin
 };
 ?>
 <div class="page-head">
-    <div>
-        <p class="eyebrow">Account</p>
-        <h1>My profile</h1>
-    </div>
+    <div></div>
     <a class="btn" href="<?= e(url(\App\Core\Auth::home())) ?>">Back to dashboard</a>
 </div>
 

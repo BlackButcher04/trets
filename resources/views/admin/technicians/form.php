@@ -12,18 +12,15 @@ $status = (string) old('account_status', $account['account_status'] ?? 'ACTIVE')
 $availability = (string) old('availability_status', $account['availability_status'] ?? 'AVAILABLE');
 $allowedNotify = (bool) old('allowed_notify', $account['allowed_notify'] ?? false);
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/technicians')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 
-    <div class="form-grid">
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Account details</h2>
+            <p>Who the technician is and how they sign in.</p>
+        </div>
+
         <label class="field">
             <span>Name</span>
             <input type="text" name="name" maxlength="100" required value="<?= $val('name') ?>">
@@ -44,6 +41,13 @@ $allowedNotify = (bool) old('allowed_notify', $account['allowed_notify'] ?? fals
             <input type="text" name="phone" maxlength="12" value="<?= $val('phone') ?>">
             <span class="field__hint">9 to 12 digits, optional.</span>
         </label>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Technician details</h2>
+            <p>How they are reached and which work they handle.</p>
+        </div>
 
         <label class="field">
             <span>Specialization</span>
@@ -58,6 +62,7 @@ $allowedNotify = (bool) old('allowed_notify', $account['allowed_notify'] ?? fals
         <label class="field">
             <span>Telegram chat ID</span>
             <input type="text" name="telegram_chat_id" maxlength="64" value="<?= $val('telegram_chat_id') ?>">
+            <span class="field__hint">Needed for Telegram alerts.</span>
         </label>
 
         <label class="field">
@@ -85,12 +90,12 @@ $allowedNotify = (bool) old('allowed_notify', $account['allowed_notify'] ?? fals
         <?php else: ?>
             <input type="hidden" name="account_status" value="ACTIVE">
         <?php endif; ?>
-    </div>
 
-    <label class="checkbox">
-        <input type="checkbox" name="allowed_notify" value="1"<?= $allowedNotify ? ' checked' : '' ?>>
-        <span>Allowed to receive new-ticket notifications</span>
-    </label>
+        <label class="checkbox">
+            <input type="checkbox" name="allowed_notify" value="1"<?= $allowedNotify ? ' checked' : '' ?>>
+            <span>Allowed to receive new-ticket notifications</span>
+        </label>
+    </div>
 
     <?php if (! $isEdit): ?>
         <p class="field__hint">

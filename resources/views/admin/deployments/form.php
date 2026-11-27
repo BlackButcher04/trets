@@ -11,14 +11,6 @@ $val = static function (string $key, string $default = '') use ($deployment): st
 $systemId = (int) old('system_id', $deployment['system_id'] ?? 0);
 $serverId = (int) old('server_id', $deployment['server_id'] ?? 0);
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/deployments')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

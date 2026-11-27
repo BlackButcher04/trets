@@ -11,18 +11,15 @@ $val = static function (string $key, string $default = '') use ($server): string
 $environment = (string) old('environment', $server['environment'] ?? 'PRODUCTION');
 $status = (string) old('server_status', $server['server_status'] ?? 'ACTIVE');
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/servers')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 
-    <div class="form-grid">
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Server identity</h2>
+            <p>Where the machine lives and how it is addressed.</p>
+        </div>
+
         <label class="field">
             <span>Hostname</span>
             <input type="text" name="hostname" maxlength="100" required value="<?= $val('hostname') ?>">
@@ -65,6 +62,13 @@ $status = (string) old('server_status', $server['server_status'] ?? 'ACTIVE');
             <span>Model</span>
             <input type="text" name="server_model" maxlength="100" value="<?= $val('server_model') ?>">
         </label>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Capacity and health</h2>
+            <p>Hardware summary and the status reported for each part.</p>
+        </div>
 
         <label class="field">
             <span>CPU</span>
@@ -100,6 +104,13 @@ $status = (string) old('server_status', $server['server_status'] ?? 'ACTIVE');
             <span>Uptime</span>
             <input type="text" name="server_uptime" maxlength="50" value="<?= $val('server_uptime') ?>">
         </label>
+    </div>
+
+    <div class="form-section">
+        <div class="form-section__head">
+            <h2>Remote access</h2>
+            <p>Interface and vault references used by the operations team.</p>
+        </div>
 
         <label class="field">
             <span>Network interface</span>

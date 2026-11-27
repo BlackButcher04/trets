@@ -688,13 +688,59 @@ a:hover {
 
 .form {
     display: grid;
-    gap: 20px;
+    gap: 18px;
+    width: 100%;
+    max-width: 660px;
+}
+
+.form.card {
+    padding: 28px;
 }
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.form > .actions {
+    justify-content: flex-end;
+    margin-top: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.form > .field,
+.form > .form-grid,
+.form > .fieldset,
+.form > .policy {
+    width: 100%;
+    max-width: 620px;
+}
+
+.form-section {
+    display: grid;
+    gap: 16px;
+    max-width: 620px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-section:last-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.form-section__head h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.form-section__head p {
+    margin: 0;
+    color: var(--ink-500);
+    font-size: 12px;
 }
 
 .field {
@@ -702,7 +748,7 @@ a:hover {
     gap: 6px;
 }
 
-.field > span {
+.field > span:not(.field__hint) {
     color: var(--ink-500);
     font-size: 10px;
     font-weight: 600;
@@ -749,7 +795,7 @@ a:hover {
     line-height: 16px;
 }
 
-.field:has([required]) > span::after {
+.field:has([required]) > span:not(.field__hint)::after {
     content: " *";
     color: var(--danger);
 }
@@ -774,7 +820,7 @@ a:hover {
     line-height: 16px;
 }
 
-.field--error > span {
+.field--error > span:not(.field__hint) {
     color: var(--danger);
 }
 

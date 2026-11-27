@@ -10,14 +10,6 @@ $val = static function (string $key, string $default = '') use ($issueType): str
 
 $priorityId = (int) old('priority_id', $issueType['priority_id'] ?? 0);
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/issue-types')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 

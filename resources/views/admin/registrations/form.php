@@ -6,14 +6,6 @@ $userId = (int) old('user_id', $registration['user_id'] ?? 0);
 $systemId = (int) old('system_id', $registration['system_id'] ?? 0);
 $status = (string) old('register_status', $registration['register_status'] ?? 'ACTIVE');
 ?>
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Administration</p>
-        <h1><?= e($title) ?></h1>
-    </div>
-    <a class="btn" href="<?= e(url('admin/registrations')) ?>">Cancel</a>
-</div>
-
 <form class="form card" method="post" action="<?= e($action) ?>" novalidate>
     <?= csrf_field() ?>
 
