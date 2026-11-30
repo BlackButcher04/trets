@@ -79,9 +79,123 @@ if (! function_exists('env')) {
         Response::redirect($location, $status);
     }
 
+    /**
+     * Split "host:port" into a lower-cased host and an optional port. Bracketed
+     * IPv6 literals such as "[::1]:8080" are kept intact.
+     *
+     * @return array{0: string, 1: string|null}
+     */
+    function split_host_port(string $value): array
+    {
+        $value = strtolower(trim($value));
+
+        if (str_starts_with($value, '[')) {
+            $end = strpos($value, ']');
+
+            if ($end !== false) {
+                $rest = substr($value, $end + 1);
+
+                return [substr($value, 0, $end + 1), str_starts_with($rest, ':') ? substr($rest, 1) : null];
+            }
+        }
+
+        $parts = explode(':', $value, 2);
+
+        return [$parts[0], $parts[1] ?? null];
+    }
+
+    /**
+     * Whether the request host may be used to build absolute URLs.
+     *
+     * APP_ALLOWED_HOSTS is a comma separated list: "*.example.com" matches any
+     * subdomain and an entry without a port matches any port. The list is what
+     * keeps a spoofed Host header out of redirects and password-reset links.
+     */
+    function host_is_allowed(string $host): bool
+    {
+        if (trim($host) === '') {
+            return false;
+        }
+
+        $allowed = config('app.allowed_hosts', []);
+
+        if (! is_array($allowed) || $allowed === []) {
+            return false;
+        }
+
+        [$name, $port] = split_host_port($host);
+
+        if ($name === '') {
+            return false;
+        }
+
+        foreach ($allowed as $entry) {
+            [$entryName, $entryPort] = split_host_port((string) $entry);
+
+            if ($entryName === '') {
+                continue;
+            }
+
+            if ($entryPort !== null && $entryPort !== $port) {
+                continue;
+            }
+
+            if ($entryName === $name) {
+                return true;
+            }
+
+            if (str_starts_with($entryName, '*.')) {
+                $suffix = substr($entryName, 1);
+
+                if ($suffix !== '' && str_ends_with($name, $suffix)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Scheme of the current request. X-Forwarded-Proto is honoured only from a
+     * loopback peer, which is how a local tunnel connects after terminating TLS.
+     */
+    function request_scheme(): string
+    {
+        $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+
+        if ($remote === '127.0.0.1' || $remote === '::1') {
+            $forwarded = explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0];
+            $forwarded = strtolower(trim($forwarded));
+
+            if ($forwarded === 'http' || $forwarded === 'https') {
+                return $forwarded;
+            }
+        }
+
+        $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
+
+        return ($https !== '' && $https !== 'off') ? 'https' : 'http';
+    }
+
+    /**
+     * Absolute base URL: the request host when APP_ALLOWED_HOSTS permits it,
+     * APP_URL otherwise, and always in CLI where there is no request.
+     */
+    function base_url(): string
+    {
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+
+        if (host_is_allowed($host)) {
+            return request_scheme() . '://' . $host;
+        }
+
+        return rtrim((string) config('app.url', ''), '/');
+    }
+
     function url(string $path = ''): string
     {
-        $base = rtrim((string) config('app.url', ''), '/');
+        $base = rtrim(base_url(), '/');
         $path = ltrim($path, '/');
 
         return $path === '' ? $base . '/' : $base . '/' . $path;

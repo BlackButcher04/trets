@@ -25,6 +25,8 @@ $check('BASE_PATH defined', defined('BASE_PATH'));
 $check('routes loaded', is_array($routes) && count($routes) >= 2, count((array) $routes) . ' routes');
 $check('app name', config('app.name') === 'TRETS', (string) config('app.name', ''));
 $check('timezone', date_default_timezone_get() === 'Asia/Kuala_Lumpur', date_default_timezone_get());
+$check('url() in CLI uses APP_URL', str_starts_with(url('login'), (string) config('app.url')), url('login'));
+$check('unlisted host refused for base URL', host_is_allowed('evil.example') === false);
 
 try {
     $pdo = App\Core\Database::connection();

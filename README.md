@@ -162,6 +162,33 @@ of the commit. The current version is also written to [`VERSION`](VERSION).
 - Versions are additive: tags are never moved or deleted, and history is never
   rewritten to renumber an existing commit.
 
+## Hosts and tunnels
+
+Absolute URLs (links, form actions, redirects and password-reset links) are built
+from the **request host** when it appears in `APP_ALLOWED_HOSTS`, and from
+`APP_URL` otherwise. That lets one instance answer on several addresses at once —
+a LAN or VPN address, `localhost`, and a temporary public tunnel:
+
+```ini
+APP_ALLOWED_HOSTS=localhost:8080,127.0.0.1:8080,100.104.165.107:8080,*.trycloudflare.com
+```
+
+- An entry without a port matches any port; `*.example.com` matches any subdomain.
+- A host that is not listed falls back to `APP_URL`, so a spoofed `Host` header
+  cannot redirect a user or point a reset link at another site.
+- `X-Forwarded-Proto` is trusted only when the request arrives from loopback —
+  that is a local tunnel, which terminates TLS for you, so links stay `https`.
+- Sharing a demo outside your network:
+
+  ```bash
+  cloudflared tunnel --url http://localhost:8080
+  ```
+
+  Use the printed `https://….trycloudflare.com` URL. It changes on every run.
+
+Leaving `APP_ALLOWED_HOSTS` empty restores the previous behaviour (every URL from
+`APP_URL`).
+
 ## Commands
 
 | Command | Purpose |
