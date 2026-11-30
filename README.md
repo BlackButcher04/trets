@@ -35,7 +35,7 @@ composer dump-autoload
 
 # 4. Run - Apache (recommended, see "Hosting with Laragon Apache")
 #    http://localhost:8080
-#    ...or the built-in server, with APP_URL matching:
+#    ...or the built-in server (add its host to APP_ALLOWED_HOSTS):
 php -S 127.0.0.1:8000 -t public
 ```
 
@@ -47,7 +47,8 @@ Get-Content .\database\sql\trets.sql -Raw | & "C:\Program Files\MariaDB 11.4\bin
 
 Open <http://localhost:8080> (Apache) or <http://127.0.0.1:8000> (built-in
 server); the health endpoint is `/health` and returns `503` until the database is
-reachable. `APP_URL` in `.env` must match whichever URL you browse.
+reachable. Add whichever host you browse to `APP_ALLOWED_HOSTS`; `APP_URL` is only
+the fallback for hosts that are not listed (see "Hosts and tunnels").
 
 ### Hosting with Laragon Apache
 
